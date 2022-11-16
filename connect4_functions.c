@@ -61,3 +61,320 @@ int add_move_board(int board[][COLUMNS], int move, int player) {
 
 
 }
+
+int computer_move(int board[][COLUMNS], int player, int mode) {
+	// get rand and place the puck
+    
+	if(mode == 0){
+    	int random_move;
+    	int c = 3;
+    	while(c != 1){
+        	random_move = rand()%7;
+        	c = valid_move(board,random_move);
+    	}
+
+    	return random_move;
+
+	} else {
+    	//mode 1
+
+        
+        int row_index =0;
+	    int column_index = 0;
+	    int i =0;
+
+        for(row_index=0;row_index<6;row_index++){
+            for(column_index=0;column_index<7;column_index++){
+
+            //horizontal right
+            if(column_index <= 3){
+                
+                if(board[row_index][column_index]==2 && board[row_index][column_index+1]==2 && board[row_index][column_index+2]==2 && board[row_index][column_index+3]==0){
+                    return column_index+3;
+                } 
+                if(board[row_index][column_index]==2 && board[row_index][column_index+1]==0 && board[row_index][column_index+2]==2 && board[row_index][column_index+3]==2){
+                    return column_index+1;
+                }
+                if(board[row_index][column_index]==2 && board[row_index][column_index+1]==2 && board[row_index][column_index+2]==0 && board[row_index][column_index+3]==2){
+                    return column_index+2;
+                }
+                if(board[row_index][column_index]==0 && board[row_index][column_index+1]==2 && board[row_index][column_index+2]==2 && board[row_index][column_index+3]==2){
+                    return column_index;
+                } 
+                
+            }
+
+            //horizontal left
+            if(column_index>=3){
+                
+                if(board[row_index][column_index]==2 && board[row_index][column_index-1]==2 && board[row_index][column_index-2]==2 && board[row_index][column_index-3]==0){
+                    return column_index-3;
+                }
+                if(board[row_index][column_index]==2 && board[row_index][column_index-1]==2 && board[row_index][column_index-2]==0 && board[row_index][column_index-3]==2){
+                    return column_index-2;
+                }
+                if(board[row_index][column_index]==2 && board[row_index][column_index-1]==0 && board[row_index][column_index-2]==2 && board[row_index][column_index-3]==2){
+                    return column_index-1;
+                }
+                if(board[row_index][column_index]==0 && board[row_index][column_index-1]==2 && board[row_index][column_index-2]==2 && board[row_index][column_index-3]==2){
+                    return column_index;
+                }
+
+            }
+
+            //vertical up
+            if(row_index>=3){
+                
+                if(board[row_index][column_index]==2 && board[row_index-1][column_index]==2 && board[row_index-2][column_index]==2 && board[row_index-3][column_index]==0){
+                    return column_index;
+                } 
+                if(board[row_index][column_index]==0 && board[row_index-1][column_index]==2 && board[row_index-2][column_index]==2 && board[row_index-3][column_index]==2){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==2 && board[row_index-1][column_index]==0 && board[row_index-2][column_index]==2 && board[row_index-3][column_index]==2){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==2 && board[row_index-1][column_index]==2 && board[row_index-2][column_index]==0 && board[row_index-3][column_index]==2){
+                    return column_index;
+                }
+            }
+
+            //vertical down
+            if(row_index<=2){
+            
+                if(board[row_index][column_index]==2 && board[row_index+1][column_index]==2 && board[row_index+2][column_index]==2 && board[row_index+3][column_index]==0){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==0 && board[row_index+1][column_index]==2 && board[row_index+2][column_index]==2 && board[row_index+3][column_index]==2){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==2 && board[row_index+1][column_index]==0 && board[row_index+2][column_index]==2 && board[row_index+3][column_index]==2){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==2 && board[row_index+1][column_index]==2 && board[row_index+2][column_index]==0 && board[row_index+3][column_index]==2){
+                    return column_index;
+                }
+            }
+
+            //diagonal right
+
+            if(row_index>2 && column_index<4){
+
+                    
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index+1] == 2 && board[row_index-2][column_index+2] == 2 && board[row_index-3][column_index+3] == 0){
+                        return column_index+3;
+
+                    }
+                    if(board[row_index][column_index] == 0 && board[row_index-1][column_index+1] == 2 && board[row_index-2][column_index+2] == 2 && board[row_index-3][column_index+3] == 2){
+                        return column_index;
+
+                    }
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index+1] == 0 && board[row_index-2][column_index+2] == 2 && board[row_index-3][column_index+3] == 2){
+                        return column_index+1;
+
+                    }
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index+1] == 2 && board[row_index-2][column_index+2] == 0 && board[row_index-3][column_index+3] == 2){
+                        return column_index+2;
+
+                    }
+            }
+
+            //diagonal left
+
+            if(row_index > 2 && column_index >2){
+                    
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index-1] == 2 && board[row_index-2][column_index-2] == 2 && board[row_index-3][column_index-3] == 0){
+                        return column_index-3;
+                    }
+                    if(board[row_index][column_index] == 0 && board[row_index-1][column_index-1] == 2 && board[row_index-2][column_index-2] == 2 && board[row_index-3][column_index-3] == 2){
+                        return column_index;
+                    }
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index-1] == 0 && board[row_index-2][column_index-2] == 2 && board[row_index-3][column_index-3] == 2){
+                        return column_index-1;
+                    }
+                    if(board[row_index][column_index] == 2 && board[row_index-1][column_index-1] == 2 && board[row_index-2][column_index-2] == 0 && board[row_index-3][column_index-3] == 2){
+                        return column_index-2;
+
+                    }
+            }
+
+            //block player from winning
+
+            //HORIZONTAL RIGHT!
+            if(column_index <= 3){
+                
+                if(board[row_index][column_index]==1 && board[row_index][column_index+1]==1 && board[row_index][column_index+2]==1 && board[row_index][column_index+3]==0){
+                    return column_index+3;
+                } 
+                if(board[row_index][column_index]==1 && board[row_index][column_index+1]==0 && board[row_index][column_index+2]==1 && board[row_index][column_index+3]==1){
+                    return column_index+1;
+                }
+                if(board[row_index][column_index]==1 && board[row_index][column_index+1]==1 && board[row_index][column_index+2]==0 && board[row_index][column_index+3]==1){
+                    return column_index+2;
+                }
+                if(board[row_index][column_index]==0 && board[row_index][column_index+1]==1 && board[row_index][column_index+2]==1 && board[row_index][column_index+3]==1){
+                    return column_index;
+                } 
+                
+            }
+
+            //horizontal left!
+            if(column_index>=3){
+                
+                if(board[row_index][column_index]==1 && board[row_index][column_index-1]==1 && board[row_index][column_index-2]==1 && board[row_index][column_index-3]==0){
+                    return column_index-3;
+                }
+                if(board[row_index][column_index]==1 && board[row_index][column_index-1]==1 && board[row_index][column_index-2]==0 && board[row_index][column_index-3]==1){
+                    return column_index-2;
+                }
+                if(board[row_index][column_index]==1 && board[row_index][column_index-1]==0 && board[row_index][column_index-2]==1 && board[row_index][column_index-3]==1){
+                    return column_index-1;
+                }
+                if(board[row_index][column_index]==0 && board[row_index][column_index-1]==1 && board[row_index][column_index-2]==1 && board[row_index][column_index-3]==1){
+                    return column_index;
+                }
+
+            }
+
+            //vertical up
+            if(row_index>=3){
+                
+                if(board[row_index][column_index]==1 && board[row_index-1][column_index]==1 && board[row_index-2][column_index]==1 && board[row_index-3][column_index]==0){
+                    return column_index;
+                } 
+                if(board[row_index][column_index]==0 && board[row_index-1][column_index]==1 && board[row_index-2][column_index]==1 && board[row_index-3][column_index]==1){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==1 && board[row_index-1][column_index]==0 && board[row_index-2][column_index]==1 && board[row_index-3][column_index]==1){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==1 && board[row_index-1][column_index]==1 && board[row_index-2][column_index]==0 && board[row_index-3][column_index]==1){
+                    return column_index;
+                }
+            }
+
+            //vertical down
+            if(row_index<=2){
+            
+                if(board[row_index][column_index]==1 && board[row_index+1][column_index]==1 && board[row_index+2][column_index]==1 && board[row_index+3][column_index]==0){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==0 && board[row_index+1][column_index]==1 && board[row_index+2][column_index]==1 && board[row_index+3][column_index]==1){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==1 && board[row_index+1][column_index]==0 && board[row_index+2][column_index]==1 && board[row_index+3][column_index]==1){
+                    return column_index;
+                }
+                if(board[row_index][column_index]==1 && board[row_index+1][column_index]==1 && board[row_index+2][column_index]==0 && board[row_index+3][column_index]==1){
+                    return column_index;
+                }
+            }
+
+            //diagonal right
+
+            if(row_index>2 && column_index<4){
+
+                    
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index+1] == 1 && board[row_index-2][column_index+2] == 1 && board[row_index-3][column_index+3] == 0){
+                        return column_index+3;
+
+                    }
+                    if(board[row_index][column_index] == 0 && board[row_index-1][column_index+1] == 1 && board[row_index-2][column_index+2] == 1 && board[row_index-3][column_index+3] == 1){
+                        return column_index;
+
+                    }
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index+1] == 0 && board[row_index-2][column_index+2] == 1 && board[row_index-3][column_index+3] == 1){
+                        return column_index+1;
+
+                    }
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index+1] == 1 && board[row_index-2][column_index+2] == 0 && board[row_index-3][column_index+3] == 1){
+                        return column_index+2;
+
+                    }
+            }
+
+            //diagonal left
+
+            if(row_index > 2 && column_index >2){
+                    
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index-1] == 1 && board[row_index-2][column_index-2] == 1 && board[row_index-3][column_index-3] == 0){
+                        return column_index-3;
+                    }
+                    if(board[row_index][column_index] == 0 && board[row_index-1][column_index-1] == 1 && board[row_index-2][column_index-2] == 1 && board[row_index-3][column_index-3] == 1){
+                        return column_index;
+                    }
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index-1] == 0 && board[row_index-2][column_index-2] == 1 && board[row_index-3][column_index-3] == 1){
+                        return column_index-1;
+                    }
+                    if(board[row_index][column_index] == 1 && board[row_index-1][column_index-1] == 1 && board[row_index-2][column_index-2] == 0 && board[row_index-3][column_index-3] == 1){
+                        return column_index-2;
+
+                    }
+            }
+
+            //LEVEL 3
+
+            if(board[row_index][column_index] == 2 && board[row_index-1][column_index] == 2 && board[row_index-2][column_index] == 0){
+                return column_index; //if there are two pieces to make a vertical AND an empty space above them
+            }
+
+            if(board[row_index][column_index] == 2 && board[row_index][column_index+1] == 2 && board[row_index][column_index+2] == 0){
+                if(board[row_index+1][column_index+2] == 1 || board[row_index+1][column_index+2] == 2){
+                    return column_index; //if there is two pieces for a right horizontal and empty space next to them and somethign below that empty space
+                }
+            }
+
+            if(board[row_index][column_index] == 2 && board[row_index][column_index-1] == 2 && board[row_index][column_index-2] == 0){
+                if(board[row_index+1][column_index-2] == 1 || board[row_index+1][column_index-2] == 2){
+                    return column_index; //if there is two pieces for a left horizontal and empty space next to them and somethign below that empty space
+                }
+            }
+
+            if(board[row_index][column_index] == 2 && board[row_index-1][column_index+1] == 2 && board[row_index-2][column_index+2] == 0 ){
+                if(board[row_index-1][column_index+2] != 0){
+                    return column_index+2; //if there are two pieces for a right diagonal, empty space for next piece and something underneath taht space
+                }
+            }
+
+            if(board[row_index][column_index] == 2 && board[row_index-1][column_index-1] == 2 && board[row_index-2][column_index-2] == 0){
+                if(board[row_index-1][column_index-2] != 0){
+                    return column_index-2; //if there are two pieces for a left diagonal, empty space for next piece and something underneath taht space
+                }
+            }
+
+
+
+
+
+
+        
+
+
+    
+
+            }
+        }
+
+        
+
+        
+
+        int random_move;
+    	int c = 3;
+    	while(c != 1){
+        	random_move = rand() % 7;
+        	c = valid_move(board,random_move);
+    	}
+
+    	return random_move;
+
+
+
+
+	}
+
+
+
+    
+    
+}
