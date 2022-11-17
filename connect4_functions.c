@@ -378,3 +378,102 @@ int computer_move(int board[][COLUMNS], int player, int mode) {
     
     
 }
+
+int check_winning(int board[][COLUMNS], int last_move) {
+	int row_index =0;
+	int column_index = 0;
+	int i =0;
+	
+
+	for(row_index=0;row_index<6;row_index++){
+    	for(column_index=0;column_index<7;column_index++){
+            //horizontal right
+            if(column_index <= 3){
+                if(board[row_index][column_index]==1 && board[row_index][column_index+1]==1 && board[row_index][column_index+2]==1 && board[row_index][column_index+3]==1){
+                    //printf("a \n");
+                    return 1;
+                    
+                }
+                if(board[row_index][column_index]==2 && board[row_index][column_index+1]==2 && board[row_index][column_index+2]==2 && board[row_index][column_index+3]==2){
+                    //printf("b \n");
+                    return 2;
+                    
+                }
+            }
+
+            //horizontal left
+            if(column_index>=3){
+                if(board[row_index][column_index]==1 && board[row_index][column_index-1]==1 && board[row_index][column_index-2]==1 && board[row_index][column_index-3]==1){
+                    //printf("c \n");
+                    return 1;
+                }
+                if(board[row_index][column_index]==2 && board[row_index][column_index-1]==2 && board[row_index][column_index-2]==2 && board[row_index][column_index-3]==2){
+                    //printf("d \n");
+                    return 2;
+                }
+            }
+
+            //vertical up
+            /*
+            if(row_index>=3){
+            if(board[row_index][column_index]==1 && board[row_index-1][column_index]==1 && board[row_index-2][column_index]==1 && board[row_index-3][column_index]==1){
+                    printf("e \n");
+                    return 1;
+                }
+
+                if(board[row_index][column_index]==2 && board[row_index-1][column_index]==2 && board[row_index-2][column_index]==2 && board[row_index-3][column_index]==2){
+                    printf("f \n");
+                    return 2;
+                } 
+            }
+            */
+
+            //vertical down
+            
+            if(board[row_index][column_index]==1 && board[row_index+1][column_index]==1 && board[row_index+2][column_index]==1 && board[row_index+3][column_index]==1){
+                //printf("g \n");
+                return 1;
+            }
+
+            if(board[row_index][column_index]==2 && board[row_index+1][column_index]==2 && board[row_index+2][column_index]==2 && board[row_index+3][column_index]==2){
+                //printf("h \n");
+                return 2;
+            }
+            
+
+            //diagonal right
+
+            if(row_index>2 && column_index<4){
+
+                if(board[row_index][column_index] == 1 && board[row_index-1][column_index+1] == 1 && board[row_index-2][column_index+2] == 1 && board[row_index-3][column_index+3] == 1){
+                    //printf("i \n");
+                    return 1;
+                }
+
+                if(board[row_index][column_index] == 2 && board[row_index-1][column_index+1] == 2 && board[row_index-2][column_index+2] == 2 && board[row_index-3][column_index+3] == 2){
+                    //printf("j \n");
+                    return 2;
+                }
+            }
+
+            //diagonal left
+
+            if(row_index > 2 && column_index >2){
+                if(board[row_index][column_index] == 1 && board[row_index-1][column_index-1] == 1 && board[row_index-2][column_index-2] == 1 && board[row_index-3][column_index-3] == 1){
+                    //printf("k \n");
+                    return 1;
+                }
+
+                if(board[row_index][column_index] == 2 && board[row_index-1][column_index-1] == 2 && board[row_index-2][column_index-2] == 2 && board[row_index-3][column_index-3] == 2){
+                    //printf("l \n");
+                    return 2;
+                }
+            }
+
+ 
+
+        }
+    }
+
+    return 0;
+}
