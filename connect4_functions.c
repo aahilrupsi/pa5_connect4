@@ -23,7 +23,7 @@ int valid_move(int board[][COLUMNS], int move) {
 	int validity = 1; // remains 1 while move is valid
 
 
-	if (move>COLUMNS || move < 0){
+	if (move>=COLUMNS || move < 0){
     	validity = 0; // out of bounds
 	}
 
@@ -414,22 +414,20 @@ int check_winning(int board[][COLUMNS], int last_move) {
             }
 
             //vertical up
-            /*
             if(row_index>=3){
             if(board[row_index][column_index]==1 && board[row_index-1][column_index]==1 && board[row_index-2][column_index]==1 && board[row_index-3][column_index]==1){
-                    printf("e \n");
+                    //printf("e \n");
                     return 1;
                 }
 
                 if(board[row_index][column_index]==2 && board[row_index-1][column_index]==2 && board[row_index-2][column_index]==2 && board[row_index-3][column_index]==2){
-                    printf("f \n");
+                    //printf("f \n");
                     return 2;
                 } 
             }
-            */
 
             //vertical down
-            
+            if(row_index<=2){
             if(board[row_index][column_index]==1 && board[row_index+1][column_index]==1 && board[row_index+2][column_index]==1 && board[row_index+3][column_index]==1){
                 //printf("g \n");
                 return 1;
@@ -438,6 +436,7 @@ int check_winning(int board[][COLUMNS], int last_move) {
             if(board[row_index][column_index]==2 && board[row_index+1][column_index]==2 && board[row_index+2][column_index]==2 && board[row_index+3][column_index]==2){
                 //printf("h \n");
                 return 2;
+            }
             }
             
 

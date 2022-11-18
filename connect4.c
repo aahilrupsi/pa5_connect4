@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include <time.h> // remove 
 #include "connect4.h"
-#include "display_board_ASCII.c" //remove 
 
 /*
 
@@ -42,12 +41,18 @@ int main() {
 
     while(end_while_loop == 0){
         
+        move_success = 0;
         move_made = player_move(board);
 
         while(move_success == 0){
             move_success = add_move_board(board,move_made,player_move_number);
+            if (move_success == 0){
+                move_made = player_move(board);
+            }
         }
         
+        display_board_ASCII(board);
+
         if (check_winning(board,0) != 0){
             int winner = check_winning(board,0);
             printf("The winner is: %d", winner);
@@ -61,6 +66,8 @@ int main() {
         while(move_success == 0){
             move_success = add_move_board(board,move_made,computer_move_number);
         }
+
+        display_board_ASCII(board);
 
         if (check_winning(board,0) != 0 && end_while_loop == 0){
             
